@@ -30,6 +30,10 @@ Quit Xcode and run these commands from the repository root. Replace the example 
 
 The script builds a signed release for the generic iOS destination and installs it with `devicectl`, bypassing Xcode’s **Run** action and debugger symbol-copy step. Open ROM Room from the iPhone’s Home Screen. Set `ROM_ROOM_TEAM_ID` or `ROM_ROOM_BUNDLE_ID` to override the project’s signing settings for a run.
 
+## Package an IPA
+
+Once a signed Release build exists under `ios/DerivedData`, run `./ios/package-ipa.sh` to create `ios/build/ROM Room.ipa`. Packaging needs no connected device and preserves the build’s signing and provisioning profile. The development IPA can be installed on devices covered by that profile.
+
 ## Play
 
 ROM Room copies imported files into its library. It suggests a console for recognizable file extensions. For a ZIP, 7z, or an ambiguous disc image, choose a console in the game’s options. When a disc uses a CUE or CCD with separate tracks, import a ZIP containing the descriptor and all of its tracks. Use **Choose BIOS** in the same options screen when a game needs firmware.
