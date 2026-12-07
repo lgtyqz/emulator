@@ -8,7 +8,7 @@
     { id: 'gba', label: 'Game Boy Advance', short: 'GBA', family: 'Nintendo', extensions: ['gba'] },
     { id: 'n64', label: 'Nintendo 64', short: 'N64', family: 'Nintendo', extensions: ['n64', 'z64', 'v64'] },
     { id: 'nds', label: 'Nintendo DS', short: 'NDS', family: 'Nintendo', extensions: ['nds'] },
-    { id: '3ds', label: 'Nintendo 3DS (Azahar)', short: '3DS', family: 'Nintendo', extensions: ['3ds', 'cci', 'cia', 'cxi', 'app'] },
+    { id: '3ds', label: 'Nintendo 3DS (Azahar, experimental)', short: '3DS', family: 'Nintendo', extensions: ['3ds', 'cci', 'cia', 'cxi', 'app'] },
     { id: 'segaMD', label: 'Sega Genesis / Mega Drive', short: 'Genesis', family: 'Sega', extensions: ['md', 'gen', 'smd', 'sg'] },
     { id: 'segaMS', label: 'Sega Master System', short: 'Master System', family: 'Sega', extensions: ['sms'] },
     { id: 'segaGG', label: 'Sega Game Gear', short: 'Game Gear', family: 'Sega', extensions: ['gg'] },

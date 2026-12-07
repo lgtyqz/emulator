@@ -585,7 +585,9 @@ function setupIpc() {
       biosUrl: biosPath ? resourceUrl(biosId, path.basename(biosPath)) : '',
       gameName: path.basename(game.name, path.extname(game.name)),
       gameId: netplayConfig?.ejsGameId || numericGameId(game.id),
-      dataPath: netplayConfig
+      // Azahar and WebRTC NetPlay were introduced in 4.3.0-pre. Load the
+      // complete matching runtime; cores cannot be mixed between versions.
+      dataPath: netplayConfig || system === '3ds'
         ? 'https://cdn.emulatorjs.org/4.3.0-pre/data/'
         : 'https://cdn.emulatorjs.org/4.2.3/data/',
       netplayServer: netplayConfig?.netplayServer || '',
@@ -632,7 +634,7 @@ function safeRendererPath(requestUrl) {
   }
 
   const requested = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');
-  if (url.host === 'player' && !['player.html', 'player.js', 'player.css', 'player-netplay.js'].includes(requested)) {
+  if (url.host === 'player' && !['player.html', 'player.js', 'player.css', 'player-netplay.js', 'player-webgl.js'].includes(requested)) {
     return null;
   }
   const resolved = path.resolve(rendererRoot, requested);

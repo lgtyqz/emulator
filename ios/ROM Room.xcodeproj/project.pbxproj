@@ -1,0 +1,229 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		5A0000000000000000000011 /* ROMRoomApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A0000000000000000000021 /* ROMRoomApp.swift */; };
+		5A0000000000000000000012 /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A0000000000000000000022 /* LibraryView.swift */; };
+		5A0000000000000000000013 /* GameLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A0000000000000000000023 /* GameLibrary.swift */; };
+		5A0000000000000000000014 /* GameSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A0000000000000000000024 /* GameSystem.swift */; };
+		5A0000000000000000000015 /* PlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A0000000000000000000025 /* PlayerView.swift */; };
+		5A0000000000000000000016 /* PlayerServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A0000000000000000000026 /* PlayerServer.swift */; };
+		5A0000000000000000000017 /* Player in Resources */ = {isa = PBXBuildFile; fileRef = 5A0000000000000000000027 /* Player */; };
+		5A0000000000000000000018 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5A000000000000000000002A /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		5A0000000000000000000021 /* ROMRoomApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ROMRoomApp.swift; sourceTree = "<group>"; };
+		5A0000000000000000000022 /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
+		5A0000000000000000000023 /* GameLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameLibrary.swift; sourceTree = "<group>"; };
+		5A0000000000000000000024 /* GameSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameSystem.swift; sourceTree = "<group>"; };
+		5A0000000000000000000025 /* PlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerView.swift; sourceTree = "<group>"; };
+		5A0000000000000000000026 /* PlayerServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerServer.swift; sourceTree = "<group>"; };
+		5A0000000000000000000027 /* Player */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Player; sourceTree = "<group>"; };
+		5A0000000000000000000028 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		5A0000000000000000000029 /* ROM Room.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "ROM Room.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		5A000000000000000000002A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		5A0000000000000000000031 = {
+			isa = PBXGroup;
+			children = (
+				5A0000000000000000000032 /* ROMRoom */,
+				5A0000000000000000000033 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		5A0000000000000000000032 /* ROMRoom */ = {
+			isa = PBXGroup;
+			children = (
+				5A0000000000000000000021 /* ROMRoomApp.swift */,
+				5A0000000000000000000022 /* LibraryView.swift */,
+				5A0000000000000000000023 /* GameLibrary.swift */,
+				5A0000000000000000000024 /* GameSystem.swift */,
+				5A0000000000000000000025 /* PlayerView.swift */,
+				5A0000000000000000000026 /* PlayerServer.swift */,
+				5A0000000000000000000027 /* Player */,
+				5A0000000000000000000028 /* Info.plist */,
+				5A000000000000000000002A /* Assets.xcassets */,
+			);
+			path = ROMRoom;
+			sourceTree = "<group>";
+		};
+		5A0000000000000000000033 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				5A0000000000000000000029 /* ROM Room.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		5A0000000000000000000041 /* ROM Room */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5A0000000000000000000072 /* Build configuration list for PBXNativeTarget "ROM Room" */;
+			buildPhases = (
+				5A0000000000000000000051 /* Sources */,
+				5A0000000000000000000052 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "ROM Room";
+			productName = "ROM Room";
+			productReference = 5A0000000000000000000029 /* ROM Room.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		5A0000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastUpgradeCheck = 1610;
+				TargetAttributes = {
+					5A0000000000000000000041 = {
+						CreatedOnToolsVersion = 16.1;
+					};
+				};
+			};
+			buildConfigurationList = 5A0000000000000000000071 /* Build configuration list for PBXProject "ROM Room" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 5A0000000000000000000031;
+			productRefGroup = 5A0000000000000000000033 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				5A0000000000000000000041 /* ROM Room */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		5A0000000000000000000052 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5A0000000000000000000017 /* Player in Resources */,
+				5A0000000000000000000018 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		5A0000000000000000000051 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5A0000000000000000000011 /* ROMRoomApp.swift in Sources */,
+				5A0000000000000000000012 /* LibraryView.swift in Sources */,
+				5A0000000000000000000013 /* GameLibrary.swift in Sources */,
+				5A0000000000000000000014 /* GameSystem.swift in Sources */,
+				5A0000000000000000000015 /* PlayerView.swift in Sources */,
+				5A0000000000000000000016 /* PlayerServer.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		5A0000000000000000000061 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		5A0000000000000000000062 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+			name = Release;
+		};
+		5A0000000000000000000063 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = J9H429RVXL;
+				INFOPLIST_FILE = ROMRoom/Info.plist;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.romroom.ios;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		5A0000000000000000000064 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = J9H429RVXL;
+				INFOPLIST_FILE = ROMRoom/Info.plist;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.romroom.ios;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		5A0000000000000000000071 /* Build configuration list for PBXProject "ROM Room" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5A0000000000000000000061 /* Debug */,
+				5A0000000000000000000062 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5A0000000000000000000072 /* Build configuration list for PBXNativeTarget "ROM Room" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5A0000000000000000000063 /* Debug */,
+				5A0000000000000000000064 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 5A0000000000000000000001 /* Project object */;
+}

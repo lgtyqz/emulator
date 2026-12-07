@@ -2,7 +2,7 @@
   'use strict';
 
   const STABLE_DATA_PATH = 'https://cdn.emulatorjs.org/4.2.3/data/';
-  const NETPLAY_DATA_PATH = 'https://cdn.emulatorjs.org/4.3.0-pre/data/';
+  const PRERELEASE_DATA_PATH = 'https://cdn.emulatorjs.org/4.3.0-pre/data/';
   const allowedCores = new Set([
     'nes', 'snes', 'gb', 'gba', 'n64', 'nds', '3ds', 'segaMD', 'segaMS',
     'segaGG', 'sega32x', 'segaCD', 'segaSaturn', 'psx', 'psp', 'atari2600',
@@ -109,8 +109,13 @@
     return;
   }
 
-  if (dataPath !== STABLE_DATA_PATH && dataPath !== NETPLAY_DATA_PATH) {
+  if (dataPath !== STABLE_DATA_PATH && dataPath !== PRERELEASE_DATA_PATH) {
     fail('The player received an unsupported EmulatorJS runtime.');
+    return;
+  }
+
+  if ((core === '3ds' || netplayServer) && dataPath !== PRERELEASE_DATA_PATH) {
+    fail('Nintendo 3DS and NetPlay require the EmulatorJS 4.3.0-pre runtime. Relaunch the game.');
     return;
   }
 
@@ -169,6 +174,8 @@
     }
   };
   window.EJS_onExit = () => notify('exit');
+
+  if (core === '3ds') window.RomRoomWebGL.install(window);
 
   window.addEventListener('error', (event) => {
     if (event.target instanceof HTMLScriptElement) {

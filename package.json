@@ -15,6 +15,7 @@
     "predev": "npm run prepare:netplay",
     "dev": "node scripts/start.js --dev",
     "test": "node --test",
+    "test:webgl": "node scripts/check-webgl.js",
     "pack": "node scripts/package.js --dir",
     "dist": "node scripts/package.js"
   },

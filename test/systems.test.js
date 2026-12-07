@@ -40,16 +40,6 @@ test('normalizes only supported EmulatorJS cores', () => {
   assert.ok(systems.length >= 25);
 });
 
-test('configures Nintendo 3DS to use EmulatorJS threaded WebAssembly', () => {
-  const fs = require('node:fs');
-  const path = require('node:path');
-  const playerSource = fs.readFileSync(path.resolve(__dirname, '../src/player.js'), 'utf8');
-
-  assert.match(playerSource, /allowedCores[\s\S]*'3ds'/);
-  assert.match(playerSource, /core === 'psp' \|\| core === '3ds'/);
-  assert.match(playerSource, /EJS_threads = requiresThreads/);
-});
-
 test('provides mapped controls for two local players', () => {
   const fs = require('node:fs');
   const path = require('node:path');

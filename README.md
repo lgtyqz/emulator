@@ -11,13 +11,13 @@ npm start
 
 Development and packaging require Node.js 22.12 or newer.
 
-The EmulatorJS runtime is loaded from its stable CDN the first time a core is used, so an internet connection is required for first launch. Runtime assets are then cached by Chromium. Your ROM files stay on your computer and are streamed through a private app protocol; ROM paths are never exposed to the web page.
+The EmulatorJS runtime is loaded from its CDN the first time a core is used, so an internet connection is required for first launch. Most solo systems use the stable runtime; Nintendo 3DS and NetPlay use a pinned prerelease. Runtime assets are then cached by Chromium. Your ROM files stay on your computer and are streamed through a private app protocol; ROM paths are never exposed to the web page.
 
 ## What is included
 
 - Native file picker and drag-and-drop importing
 - Automatic console detection for common ROM extensions
-- Nintendo 3DS support through EmulatorJS's Azahar core (threaded WebAssembly)
+- Experimental Nintendo 3DS support through EmulatorJS's Azahar core (threaded WebAssembly)
 - Local multiplayer defaults for two gamepads or two players sharing a keyboard
 - Experimental LAN and internet NetPlay with app-to-app invitations
 - Manual console override, including ambiguous disc formats
@@ -31,6 +31,7 @@ The EmulatorJS runtime is loaded from its stable CDN the first time a core is us
 ```bash
 npm start       # launch the app
 npm test        # run unit, signaling, tunnel, and console-detection tests
+npm run test:webgl # verify framebuffer reads in real WebGL 2 (no ROM needed)
 npm run prepare:netplay # fetch and verify cloudflared for this computer
 npm run pack    # create an unpacked application
 npm run dist    # create a portable artifact for the current platform
@@ -43,6 +44,10 @@ Portable builds are emitted to `dist/`: a ZIP containing the app bundle on macOS
 No games or BIOS files are included. Only use game and firmware files you are legally permitted to use. BIOS requirements vary by console and core.
 
 Nintendo 3DS games must be decrypted dumps supported by Azahar. ROM Room recognizes `.3ds`, `.cci`, `.cia`, `.cxi`, and `.app` files; `.3dsx` homebrew executables are not supported by the current EmulatorJS core.
+
+3DS support is experimental and requires threaded WebAssembly, cross-origin isolation, and WebGL 2. Kirby Battle Royale has been checked through its opening screens and intro; sustained gameplay and save persistence remain unverified. Native Azahar compatibility ratings do not guarantee the same results in this WebAssembly build. Before relying on a title, check both screens, controls and touch input, audio, sustained gameplay, and saving and reloading after restarting the app.
+
+The 3DS player includes a WebGL compatibility fix for Azahar's destination-color reads during min/max blending: it snapshots the color attachment before sampling it, avoiding an invalid framebuffer/texture feedback loop. This fixes the affected draw but has not demonstrated a performance improvement; instrumented opening-animation samples remained around 1–2 FPS. `npm run test:webgl` checks actual rendered pixels and graphics errors in a temporary Electron window without loading a ROM or changing your app profile. The check intentionally produces one feedback-loop error before verifying that the corrected draw succeeds.
 
 ## Local multiplayer
 
@@ -62,4 +67,4 @@ The first development launch downloads only the cloudflared 2026.8.3 artifact fo
 
 ## EmulatorJS versions
 
-Solo play is pinned to `https://cdn.emulatorjs.org/4.2.3/data/`. NetPlay is pinned to `https://cdn.emulatorjs.org/4.3.0-pre/data/`. Both runtimes are loaded only into the isolated player origin.
+Solo play uses `https://cdn.emulatorjs.org/4.2.3/data/` except for Nintendo 3DS, which uses `https://cdn.emulatorjs.org/4.3.0-pre/data/` because Azahar is unavailable in 4.2.3. NetPlay also uses the pinned `4.3.0-pre` runtime. Each launch loads its complete matching runtime and core from the same version; cores are not interchangeable between these releases. Both runtimes are loaded only into the isolated player origin.

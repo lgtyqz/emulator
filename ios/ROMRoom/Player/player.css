@@ -1,0 +1,53 @@
+html, body, #game {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #08090c;
+}
+
+body {
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+#game .ejs_control_player_bar {
+  display: none;
+}
+
+#game.rom-room-ds > .ejs_virtualGamepad_parent {
+  display: none !important;
+}
+
+#game.rom-room-ds .ejs_canvas {
+  touch-action: none;
+}
+
+#game.rom-room-ds > .ejs_canvas_parent {
+  position: relative;
+  container-type: size;
+}
+
+#game.rom-room-ds[data-ds-rotation="1"] {
+  --ds-turn: 90deg;
+}
+
+#game.rom-room-ds[data-ds-rotation="2"] .ejs_canvas {
+  transform: rotate(180deg);
+}
+
+#game.rom-room-ds[data-ds-rotation="3"] {
+  --ds-turn: -90deg;
+}
+
+#game.rom-room-ds[data-ds-rotation="1"] .ejs_canvas,
+#game.rom-room-ds[data-ds-rotation="3"] .ejs_canvas {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100cqh;
+  height: 100cqw;
+  transform: translate(-50%, -50%) rotate(var(--ds-turn));
+}
